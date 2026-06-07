@@ -1,0 +1,33 @@
+<section id="routes" class="routes-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">🗺️ Official Routes</div>
+      <h2>Posted Tricycle Routes</h2>
+      <p>Standard loops with stops, distance, and estimated fare.</p>
+    </div>
+    <div *ngIf="loading" class="routes-loading">
+      <div class="skeleton" *ngFor="let i of [1,2,3,4]"></div>
+    </div>
+    <div class="routes-grid" *ngIf="!loading">
+      <div class="route-card animate-fadeup" *ngFor="let r of routes; let i = index"
+           [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="route-top">
+          <div class="route-icon">🛺</div>
+          <div class="fare-badge">₱{{ getFare(r.distance_km) }}</div>
+        </div>
+        <h3>{{ r.name }}</h3>
+        <div class="route-meta">
+          <span class="meta-pill">📍 {{ r.distance_km }} km</span>
+          <span class="meta-pill">⏱ {{ r.duration_min }} min</span>
+        </div>
+        <div class="stop-track">
+          <div class="stop" *ngFor="let s of r.stops; let last = last">
+            <div class="stop-dot" [class.last]="last"></div>
+            <span>{{ s.stop_name }}</span>
+            <div class="stop-line" *ngIf="!last"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

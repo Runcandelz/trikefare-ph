@@ -1,0 +1,87 @@
+.routes-section { background: white; }
+.section-tag {
+  display: inline-block;
+  background: rgba(26,58,143,0.08);
+  color: var(--blue);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.routes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 24px; }
+
+.route-card {
+  background: white;
+  border: 1.5px solid #eef0f7;
+  border-radius: 20px;
+  padding: 28px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.route-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--navy), var(--blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.route-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(11,31,75,0.12); border-color: transparent; }
+.route-card:hover::before { transform: scaleX(1); }
+
+.route-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.route-icon { font-size: 1.8rem; }
+.fare-badge {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: var(--navy);
+  font-weight: 800;
+  font-family: 'Sora', sans-serif;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(245,166,35,0.3);
+}
+h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 14px; line-height: 1.4; }
+.route-meta { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.meta-pill {
+  background: var(--gray);
+  color: #555;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Stop track */
+.stop-track { display: flex; flex-direction: column; gap: 0; }
+.stop { display: flex; align-items: flex-start; gap: 10px; position: relative; }
+.stop-dot {
+  width: 10px; height: 10px; min-width: 10px;
+  border-radius: 50%;
+  background: var(--blue);
+  margin-top: 4px;
+  transition: background 0.2s;
+}
+.stop-dot.last { background: var(--gold); }
+.stop span { font-size: 0.88rem; color: #555; padding-bottom: 16px; }
+.stop-line {
+  position: absolute;
+  left: 4px; top: 14px;
+  width: 2px; height: calc(100% - 4px);
+  background: linear-gradient(to bottom, var(--blue), rgba(26,58,143,0.1));
+}
+
+/* Skeleton loading */
+.routes-loading { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 24px; }
+.skeleton {
+  height: 240px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+}

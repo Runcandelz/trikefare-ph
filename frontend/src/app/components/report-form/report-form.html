@@ -1,0 +1,61 @@
+<section id="report" class="report-section">
+  <div class="container">
+    <div class="report-inner">
+      <div class="report-info">
+        <div class="section-tag">🚨 Passenger Protection</div>
+        <h2>Report Unfair Behavior</h2>
+        <p>Help keep our roads safe and fares fair. All reports go directly to your terminal officer.</p>
+        <ul class="report-reasons">
+          <li><span>💸</span> Overcharging passengers</li>
+          <li><span>🚫</span> Refusal of service</li>
+          <li><span>🏎️</span> Reckless driving</li>
+          <li><span>😤</span> Discourteous behavior</li>
+        </ul>
+        <div class="anon-badge">🔒 100% Anonymous · Never shared</div>
+      </div>
+
+      <div class="report-card">
+        <div *ngIf="submitted" class="success-state animate-scalein">
+          <div class="success-icon">✅</div>
+          <h3>Report Submitted!</h3>
+          <p>Your report has been received. A terminal officer will review it within 24 hours.</p>
+          <button class="btn-primary" (click)="submitted=false">Submit Another</button>
+        </div>
+
+        <div *ngIf="!submitted">
+          <h3 class="form-title">File a Report</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Plate / Body No.</label>
+              <input [(ngModel)]="form.plate_number" placeholder="e.g. ABC 123" />
+            </div>
+            <div class="form-group">
+              <label>Route</label>
+              <input [(ngModel)]="form.route_name" placeholder="e.g. Plaza ↔ Market" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Incident Type <span class="required">*</span></label>
+            <div class="incident-grid">
+              <button *ngFor="let t of incidentTypes"
+                      [class.selected]="form.incident_type === t.value"
+                      (click)="form.incident_type = t.value"
+                      class="incident-btn">
+                <span>{{ t.icon }}</span>{{ t.label }}
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>What Happened? <span class="required">*</span></label>
+            <textarea [(ngModel)]="form.description" rows="4" placeholder="Describe what happened in detail..."></textarea>
+            <span class="char-count">{{ form.description.length }} characters</span>
+          </div>
+          <button class="submit-btn" (click)="submit()" [disabled]="loading" [class.loading]="loading">
+            <span *ngIf="!loading">Submit Report →</span>
+            <span *ngIf="loading" class="spinner-wrap"><span class="spinner"></span> Submitting...</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
